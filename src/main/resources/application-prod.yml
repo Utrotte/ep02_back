@@ -1,0 +1,19 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://db:5432/comidas}
+    driverClassName: org.postgresql.Driver
+    username: ${DB_USERNAME:comidas_user}
+    password: ${DB_PASSWORD:comidas_pass}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
